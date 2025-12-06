@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kurma Zhulfikar - Dashboard</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      background: linear-gradient(135deg, #2c3e50, #4a6491);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      background: #e74c3c;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border-radius: 8px;
+    }
+
+    .brand-text {
+      font-size: 1.4rem;
+    }
+
+    .brand-text strong {
+      color: #f1c40f;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .topnav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .topnav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .topnav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .topnav a.active {
+      background: #e74c3c;
+      font-weight: bold;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cart-btn {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.3s;
+    }
+
+    .cart-btn:hover {
+      background: #219653;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 70px);
+    }
+
+    .sidebar {
+      background: #2c3e50;
+      color: white;
+      padding: 1.5rem 1rem;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e74c3c;
+      color: #f1c40f;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #ddd;
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #34495e;
+      color: white;
+      padding-left: 1.5rem;
+    }
+
+    .content {
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border: 1px solid #e1e8ed;
+    }
+
+    .card h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .card h2 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-left: 5px solid #e74c3c;
+    }
+
+    /* ===== STATS ===== */
+    .dash-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      flex: 1;
+    }
+
+    .stat h2 {
+      font-size: 2.5rem;
+      color: #e74c3c;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat p {
+      color: #7f8c8d;
+      font-weight: 500;
+    }
+
+    /* ===== PRODUCTS ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .product-grid.small {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+      border: 1px solid #eee;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+    .thumb {
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .thumb img {
+      transform: scale(1.05);
+    }
+
+    .product-card h3 {
+      padding: 1rem 1rem 0.5rem;
+      font-size: 1.1rem;
+      color: #2c3e50;
+    }
+
+    .price {
+      color: #e74c3c;
+      font-weight: bold;
+      font-size: 1.2rem;
+      padding: 0 1rem;
+    }
+
+    .card-actions {
+      padding: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .add-cart {
+      width: 100%;
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .add-cart:hover {
+      background: #2980b9;
+    }
+
+    /* ===== FORMS ===== */
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 600px;
+    }
+
+    .form-box label {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .form-box input,
+    .form-box select,
+    .form-box textarea {
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-box input:focus,
+    .form-box select:focus,
+    .form-box textarea:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52,152,219,0.2);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    button[type="submit"] {
+      background: #27ae60;
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background: #219653;
+    }
+
+    button[type="button"] {
+      background: #e74c3c;
+      color: white;
+    }
+
+    button[type="button"]:hover {
+      background: #c0392b;
+    }
+
+    /* ===== MEMBERS LIST ===== */
+    .members-list {
+      margin-top: 1.5rem;
+    }
+
+    .member-item,
+    .contact-item {
+      background: #f8f9fa;
+      border-left: 4px solid #3498db;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+    }
+
+    .member-item h4,
+    .contact-item h4 {
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+
+    .member-item p,
+    .contact-item p {
+      color: #555;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notif {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #27ae60;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 2000;
+      animation: fadeInOut 3s ease-in-out;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(20px); }
+      15% { opacity: 1; transform: translateY(0); }
+      85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(20px); }
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      display: none;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .modal-box header {
+      background: #2c3e50;
+      color: white;
+      padding: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-box header h3 {
+      margin: 0;
+    }
+
+    .close-modal {
+      background: none;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-list {
+      padding: 1.5rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .modal-footer {
+      padding: 1.2rem;
+      background: #f8f9fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ddd;
+    }
+
+    .total {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    /* ===== SPA CONTENT ===== */
+    .page-content {
+      display: none;
+    }
+
+    .page-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .topnav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .dash-stats {
+        flex-direction: column;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">KZ</div>
+      <div class="brand-text">Kurma <strong>Zhulfikar</strong></div>
+    </div>
+
+    <nav class="topnav">
+      <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+      <a href="#" class="nav-link" data-page="member">Daftar Member</a>
+      <a href="#" class="nav-link" data-page="katalog">Katalog</a>
+      <a href="#" class="nav-link" data-page="kontak">Kontak</a>
+    </nav>
+
+    <div class="top-actions">
+      <button id="cart-btn" class="cart-btn" title="Lihat keranjang">
+        🛒 <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="main-grid">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>MENU</h3>
+      <a href="#" class="sidebar-link active" data-page="dashboard">Dashboard</a>
+      <a href="#" class="sidebar-link" data-page="member">Daftar Member</a>
+      <a href="#" class="sidebar-link" data-page="katalog">Katalog</a>
+      <a href="#" class="sidebar-link" data-page="kontak">Kontak</a>
+    </aside>
+
+    <!-- Page Content (SPA) -->
+    <section class="content">
+      <!-- DASHBOARD PAGE -->
+      <div id="dashboard-page" class="page-content active">
+        <div class="card welcome-card">
+          <h1>Selamat datang di Kurma Zhulfikar</h1>
+          <p>
+            Selamat datang! Di dashboard ini kamu dapat melihat cuplikan produk unggulan, status
+            keranjang, serta navigasi cepat ke halaman lain.
+          </p>
+          <div class="dash-stats">
+            <div class="stat">
+              <h2 id="stat-products">5</h2>
+              <p>Produk</p>
+            </div>
+            <div class="stat">
+              <h2 id="stat-members">0</h2>
+              <p>Member Terdaftar</p>
+            </div>
+            <div class="stat">
+              <h2 id="stat-cart">0</h2>
+              <p>Item di Keranjang</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Produk Populer</h2>
+          <div class="product-grid small">
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/madu.jpeg" alt="Kurma Mesir Madu" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Mesir Madu 1Kg</h3>
+              <p class="price">Rp 65.000</p>
+              <div class="card-actions">
+                <button class="add-cart" data-id="p1" data-name="Kurma Mesir Madu" data-price="65000">+ Keranjang</button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/sukari.jpeg" alt="Kurma Sukari" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Sukari Premium 1Kg</h3>
+              <p class="price">Rp 75.000</p>
+              <div class="card-actions">
+                <button class="add-cart" data-id="p2" data-name="Kurma Sukari Premium" data-price="75000">+ Keranjang</button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/bamanggur.jpeg" alt="Kurma Bam Anggur" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Bam Anggur 1Kg</h3>
+              <p class="price">Rp 85.000</p>
+              <div class="card-actions">
+                <button class="add-cart" data-id="p3" data-name="Kurma Bam Anggur" data-price="85000">+ Keranjang</button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/ajwa.jpeg" alt="Kurma Ajwa" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Ajwa Premium 1Kg</h3>
+              <p class="price">Rp 100.000</p>
+              <div class="card-actions">
+                <button class="add-cart" data-id="p4" data-name="Kurma Ajwa Premium" data-price="100000">+ Keranjang</button>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/khas.jpeg" alt="Kurma Khalas" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Khalas 1Kg</h3>
+              <p class="price">Rp 55.000</p>
+              <div class="card-actions">
+                <button class="add-cart" data-id="p5" data-name="Kurma Khalas" data-price="55000">+ Keranjang</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMBER PAGE -->
+      <div id="member-page" class="page-content">
+        <div class="card">
+          <h1>Daftar Member</h1>
+          <form id="member-form" class="form-box">
+            <label>Nama Member</label>
+            <input id="m-nama" type="text" required />
+
+            <label>Email</label>
+            <input id="m-email" type="email" required />
+
+            <label>Nomor HP</label>
+            <input id="m-hp" type="tel" required />
+
+            <label>Alamat</label>
+            <input id="m-alamat" type="text" required />
+
+            <label>Jenis Kelamin</label>
+            <select id="m-jk" required>
+              <option value="">Pilih...</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+
+            <label>Tanggal Lahir</label>
+            <input id="m-tgl" type="date" required />
+
+            <div class="form-actions">
+              <button type="submit">Simpan Member</button>
+              <button type="button" id="clear-members">Hapus Semua</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Daftar Member Terdaftar</h2>
+          <div id="members-list" class="members-list"></div>
+        </div>
+      </div>
+
+      <!-- KATALOG PAGE -->
+      <div id="katalog-page" class="page-content">
+        <div class="card">
+          <h1>Katalog Kurma Premium</h1>
+          <p class="subtitle">Kurma terbaik untuk Anda — klik <em>+ Keranjang</em> untuk menambah.</p>
+
+          <div class="product-grid">
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/madu.jpeg" alt="Kurma Mesir Madu" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Mesir Madu 1Kg</h3>
+              <p class="price">Rp 65.000</p>
+              <button class="add-cart" data-id="p1" data-name="Kurma Mesir Madu" data-price="65000">+ Keranjang</button>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/sukari.jpeg" alt="Kurma Sukari" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Sukari Premium 1Kg</h3>
+              <p class="price">Rp 75.000</p>
+              <button class="add-cart" data-id="p2" data-name="Kurma Sukari Premium" data-price="75000">+ Keranjang</button>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/bamanggur.jpeg" alt="Kurma Bam Anggur" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Bam Anggur 1Kg</h3>
+              <p class="price">Rp 85.000</p>
+              <button class="add-cart" data-id="p3" data-name="Kurma Bam Anggur" data-price="85000">+ Keranjang</button>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/ajwa.jpeg" alt="Kurma Ajwa" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Ajwa Premium 1Kg</h3>
+              <p class="price">Rp 100.000</p>
+              <button class="add-cart" data-id="p4" data-name="Kurma Ajwa Premium" data-price="100000">+ Keranjang</button>
+            </article>
+
+            <article class="product-card">
+              <div class="thumb">
+                <img src="img/khas.jpeg" alt="Kurma Khalas" onerror="this.src='img/placeholder.png'"/>
+              </div>
+              <h3>Kurma Khalas 1Kg</h3>
+              <p class="price">Rp 55.000</p>
+              <button class="add-cart" data-id="p5" data-name="Kurma Khalas" data-price="55000">+ Keranjang</button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTAK PAGE -->
+      <div id="kontak-page" class="page-content">
+        <div class="card">
+          <h1>Kontak</h1>
+          <form id="contact-form" class="form-box">
+            <label>Nama</label>
+            <input id="c-nama" type="text" required />
+
+            <label>Email</label>
+            <input id="c-email" type="email" required />
+
+            <label>Komentar</label>
+            <textarea id="c-komentar" rows="4" required></textarea>
+
+            <div class="form-actions">
+              <button type="submit">Kirim Komentar</button>
+              <button type="button" id="clear-contacts">Hapus Semua</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Komentar dari Member</h2>
+          <div id="contacts-list" class="members-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Notification -->
+  <div id="notif" class="notif">Produk ditambahkan ke keranjang</div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-box">
+      <header>
+        <h3>Keranjang</h3>
+        <button class="close-modal" 
+        data-target="cart-modal">✕</button>
+      </header>
+      <div id="cart-list" class="cart-list"></div>
+      <footer class="modal-footer">
+        <div class="total">Total: <span id="cart-total">Rp 0</span></div>
+        <div>
+          <button id="checkout-btn">Checkout</button>
+          <button class="close-modal" data-target="cart-modal">Tutup</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ===== GLOBAL STATE =====
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let members = JSON.parse(localStorage.getItem('members')) || [];
+    let contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+
+    // ===== DOM ELEMENTS =====
+    const pages = {
+      dashboard: document.getElementById('dashboard-page'),
+      member: document.getElementById('member-page'),
+      katalog: document.getElementById('katalog-page'),
+      kontak: document.getElementById('kontak-page')
+    };
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const cartBtn = document.getElementById('cart-btn');
+    const cartCount = document.getElementById('cart-count');
+    const cartModal = document.getElementById('cart-modal');
+    const cartList = document.getElementById('cart-list');
+    const cartTotal = document.getElementById('cart-total');
+    const closeModalBtns = document.querySelectorAll('.close-modal');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const notif = document.getElementById('notif');
+
+    // ===== PAGE NAVIGATION =====
+    function showPage(pageId) {
+      // Hide all pages
+      Object.values(pages).forEach(page => {
+        page.classList.remove('active');
+      });
+
+      // Show selected page
+      if (pages[pageId]) {
+        pages[pageId].classList.add('active');
+      }
+
+      // Update active nav links
+      navLinks.forEach(link => {
+        if (link.dataset.page === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Update active sidebar links
+      sidebarLinks.forEach(link => {
+        if (link.dataset.page === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Update stats on dashboard
+      if (pageId === 'dashboard') {
+        updateDashboardStats();
+      }
+    }
+
+    // ===== CART FUNCTIONS =====
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      document.getElementById('stat-cart').textContent = totalItems;
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function addToCart(productId, productName, productPrice) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({
+          id: productId,
+          name: productName,
+          price: parseInt(productPrice),
+          quantity: 1
+        });
+      }
+
+      updateCartCount();
+      showNotification(`${productName} ditambahkan ke keranjang`);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartCount();
+      renderCart();
+    }
+
+    function renderCart() {
+      cartList.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartList.innerHTML = '<p style="text-align: center; color: #777;">Keranjang kosong</p>';
+        cartTotal.textContent = 'Rp 0';
+        return;
+      }
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div>
+            <strong>${item.name}</strong>
+            <p>${item.quantity} × Rp ${item.price.toLocaleString()}</p>
+          </div>
+          <div>
+            <strong>Rp ${itemTotal.toLocaleString()}</strong>
+            <button class="remove-cart" data-id="${item.id}" style="margin-left: 10px; background: #e74c3c; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Hapus</button>
+          </div>
+        `;
+        cartList.appendChild(div);
+      });
+
+      cartTotal.textContent = `Rp ${total.toLocaleString()}`;
+
+      // Add event listeners to remove buttons
+      document.querySelectorAll('.remove-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          removeFromCart(e.target.dataset.id);
+        });
+      });
+    }
+
+    // ===== MEMBER FUNCTIONS =====
+    function saveMembers() {
+      localStorage.setItem('members', JSON.stringify(members));
+      updateDashboardStats();
+    }
+
+    function renderMembers() {
+      const membersList = document.getElementById('members-list');
+      if (!membersList) return;
+
+      membersList.innerHTML = '';
+
+      if (members.length === 0) {
+        membersList.innerHTML = '<p style="text-align: center; color: #777;">Belum ada member terdaftar</p>';
+        return;
+      }
+
+      members.forEach(member => {
+        const div = document.createElement('div');
+        div.className = 'member-item';
+        div.innerHTML = `
+          <h4>${member.nama}</h4>
+          <p><strong>Email:</strong> ${member.email}</p>
+          <p><strong>HP:</strong> ${member.hp}</p>
+          <p><strong>Alamat:</strong> ${member.alamat}</p>
+          <p><strong>Jenis Kelamin:</strong> ${member.jk}</p>
+          <p><strong>Tanggal Lahir:</strong> ${member.tgl}</p>
+        `;
+        membersList.appendChild(div);
+      });
+    }
+
+    // ===== CONTACT FUNCTIONS =====
+    function saveContacts() {
+      localStorage.setItem('contacts', JSON.stringify(contacts));
+    }
+
+    function renderContacts() {
+      const contactsList = document.getElementById('contacts-list');
+      if (!contactsList) return;
+
+      contactsList.innerHTML = '';
+
+      if (contacts.length === 0) {
+        contactsList.innerHTML = '<p style="text-align: center; color: #777;">Belum ada komentar</p>';
+        return;
+      }
+
+      contacts.forEach(contact => {
+        const div = document.createElement('div');
+        div.className = 'contact-item';
+        div.innerHTML = `
+          <h4>${contact.nama} (${contact.email})</h4>
+          <p>${contact.komentar}</p>
+          <p><small>${new Date(contact.date).toLocaleString()}</small></p>
+        `;
+        contactsList.appendChild(div);
+      });
+    }
+
+    // ===== DASHBOARD STATS =====
+    function updateDashboardStats() {
+      document.getElementById('stat-members').textContent = members.length;
+      document.getElementById('stat-products').textContent = 5; // Fixed product count
+    }
+
+    // ===== NOTIFICATION =====
+    function showNotification(message) {
+      notif.textContent = message;
+      notif.style.display = 'block';
+      setTimeout(() => {
+        notif.style.display = 'none';
+      }, 3000);
+    }
+
+    // ===== EVENT LISTENERS =====
+    // Navigation
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+
+    // Add to cart buttons
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('add-cart')) {
+        const btn = e.target;
+        addToCart(btn.dataset.id, btn.dataset.name, btn.dataset.price);
+      }
+    });
+
+    // Cart modal
+    cartBtn.addEventListener('click', () => {
+      renderCart();
+      cartModal.classList.add('show');
+    });
+
+    closeModalBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        document.getElementById(target).classList.remove('show');
+      });
+    });
+
+    // Checkout
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Keranjang masih kosong!');
+        return;
+      }
+      
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      alert(`Checkout berhasil!\nTotal: Rp ${total.toLocaleString()}\n\nTerima kasih telah berbelanja di Kurma Zhulfikar!`);
+      cart = [];
+      updateCartCount();
+      renderCart();
+      cartModal.classList.remove('show');
+    });
+
+    // Member form
+    const memberForm = document.getElementById('member-form');
+    if (memberForm) {
+      memberForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const member = {
+          nama: document.getElementById('m-nama').value,
+          email: document.getElementById('m-email').value,
+          hp: document.getElementById('m-hp').value,
+          alamat: document.getElementById('m-alamat').value,
+          jk: document.getElementById('m-jk').value,
+          tgl: document.getElementById('m-tgl').value,
+          date: new Date().toISOString()
+        };
+
+        members.push(member);
+        saveMembers();
+        renderMembers();
+        memberForm.reset();
+        showNotification(`Member ${member.nama} berhasil ditambahkan`);
+      });
+    }
+
+    // Clear members
+    const clearMembersBtn = document.getElementById('clear-members');
+    if (clearMembersBtn) {
+      clearMembersBtn.addEventListener('click', () => {
+        if (members.length === 0) {
+          alert('Tidak ada member untuk dihapus!');
+          return;
+        }
+        
+        if (confirm(`Apakah Anda yakin ingin menghapus semua ${members.length} member?`)) {
+          members = [];
+          saveMembers();
+          renderMembers();
+          showNotification('Semua member telah dihapus');
+        }
+      });
+    }
+
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const contact = {
+          nama: document.getElementById('c-nama').value,
+          email: document.getElementById('c-email').value,
+          komentar: document.getElementById('c-komentar').value,
+          date: new Date().toISOString()
+        };
+
+        contacts.push(contact);
+        saveContacts();
+        renderContacts();
+        contactForm.reset();
+        showNotification('Komentar berhasil dikirim!');
+      });
+    }
+
+    // Clear contacts
+    const clearContactsBtn = document.getElementById('clear-contacts');
+    if (clearContactsBtn) {
+      clearContactsBtn.addEventListener('click', () => {
+        if (contacts.length === 0) {
+          alert('Tidak ada komentar untuk dihapus!');
+          return;
+        }
+        
+        if (confirm(`Apakah Anda yakin ingin menghapus semua ${contacts.length} komentar?`)) {
+          contacts = [];
+          saveContacts();
+          renderContacts();
+          showNotification('Semua komentar telah dihapus');
+        }
+      });
+    }
+
+    // ===== INITIALIZATION =====
+    function init() {
+      // Load initial data
+      updateCartCount();
+      updateDashboardStats();
+      renderMembers();
+      renderContacts();
+      
+      // Show dashboard by default
+      showPage('dashboard');
+      
+      // Close modal when clicking outside
+      cartModal.addEventListener('click', (e) => {
+        if (e.target === cartModal) {
+          cartModal.classList.remove('show');
+        }
+      });
+    }
+
+    // Start the application
+    init();
+  </script>
+</body>
+</html>
+        
